@@ -17,6 +17,7 @@ import Rajasthan from "@/pages/Rajasthan";
 import Kerala from "@/pages/Kerala";
 import Goa from "@/pages/Goa";
 import Uttrakhand from "@/pages/Uttrakhand";
+import PackageDetails from "@/pages/PackageDetails";
 
 function App() {
   return (
@@ -36,6 +37,7 @@ function App() {
           <Route path="/kerala" element={<Kerala />} />
           <Route path="/goa" element={<Goa />} />
           <Route path="/uttrakhand" element={<Uttrakhand />} />
+          <Route path="/:destination/package/:packageId" element={<PackageDetails />} />
         </Routes>
         <Footer />
         <Toaster />

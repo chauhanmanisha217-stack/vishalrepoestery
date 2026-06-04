@@ -61,7 +61,14 @@ export const destinations = [
 
 export const packages = {
   himachal: [
-    { id: 1, name: "Shimla Manali Tour", duration: "6 Days / 5 Nights", price: "₹15,999", highlights: ["Shimla Local Sightseeing", "Manali Adventure", "Rohtang Pass", "Solang Valley"] },
+    { 
+      id: "1", 
+      name: "Shimla Manali Tour", 
+      duration: "6 Days / 5 Nights", 
+      price: "₹15,999", 
+      highlights: ["Shimla Local Sightseeing", "Manali Adventure", "Rohtang Pass", "Solang Valley"],
+      destination: "himachal"
+    },
     { id: 2, name: "Kasol Tosh Trip", duration: "5 Days / 4 Nights", price: "₹12,999", highlights: ["Kasol Village", "Tosh Trek", "Parvati Valley", "Camping"] },
     { id: 3, name: "Jibhi Tirthan Valley", duration: "4 Days / 3 Nights", price: "₹10,999", highlights: ["Jibhi Waterfall", "Tirthan River", "Nature Walks", "Local Culture"] },
     { id: 4, name: "Dharamshala Dalhousie Tour", duration: "5 Days / 4 Nights", price: "₹13,999", highlights: ["McLeod Ganj", "Dalai Lama Temple", "Khajjiar", "Dalhousie Sightseeing"] },

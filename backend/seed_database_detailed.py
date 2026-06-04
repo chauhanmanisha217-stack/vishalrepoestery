@@ -1,0 +1,490 @@
+import asyncio
+from motor.motor_asyncio import AsyncIOMotorClient
+import os
+from dotenv import load_dotenv
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).parent
+load_dotenv(ROOT_DIR / '.env')
+
+# MongoDB connection
+mongo_url = os.environ['MONGO_URL']
+client = AsyncIOMotorClient(mongo_url)
+db = client[os.environ['DB_NAME']]
+
+# Common inclusions and exclusions
+common_inclusions = [
+    "Accommodation in hotels/camps",
+    "Daily breakfast and dinner",
+    "All transfers and sightseeing by private vehicle",
+    "Experienced driver cum guide",
+    "All toll taxes, parking fees, fuel charges",
+    "All applicable hotel taxes"
+]
+
+common_exclusions = [
+    "Airfare / train fare",
+    "Lunch and snacks",
+    "Entry fees to monuments and parks",
+    "Personal expenses like tips, laundry, telephone calls",
+    "Travel insurance",
+    "Anything not mentioned in inclusions"
+]
+
+common_things_to_carry = [
+    "Valid ID proof (Aadhar, Passport, Driving License)",
+    "Comfortable clothing and walking shoes",
+    "Sunscreen, sunglasses, and cap",
+    "Personal medicines and first-aid kit",
+    "Camera and chargers",
+    "Water bottle and snacks"
+]
+
+# Detailed packages with itinerary
+packages_data = [
+    # HIMACHAL PACKAGES
+    {
+        "destination": "himachal",
+        "name": "Shimla Manali Tour",
+        "duration": "6 Days / 5 Nights",
+        "price": "₹15,999",
+        "description": "Experience the best of Himachal with visits to Shimla - the Queen of Hills and Manali - the Valley of Gods. Perfect blend of sightseeing, adventure, and relaxation.",
+        "highlights": ["Shimla Local Sightseeing", "Manali Adventure", "Rohtang Pass", "Solang Valley"],
+        "itinerary": [
+            {
+                "day": 1,
+                "title": "Arrival in Shimla",
+                "description": "Arrive in Shimla, check-in to hotel. Evening visit to Mall Road and Ridge. Overnight in Shimla.",
+                "activities": ["Mall Road shopping", "Ridge walk", "Christ Church visit", "Scandal Point"]
+            },
+            {
+                "day": 2,
+                "title": "Shimla Local Sightseeing",
+                "description": "Full day Shimla sightseeing covering Kufri, Jakhoo Temple, and Viceregal Lodge.",
+                "activities": ["Kufri adventure", "Jakhoo Temple", "Viceregal Lodge", "Indian Institute of Advanced Study"]
+            },
+            {
+                "day": 3,
+                "title": "Shimla to Manali",
+                "description": "Drive to Manali (280 km, 7-8 hours). En-route visit Kullu valley. Check-in and relax.",
+                "activities": ["Scenic drive through mountains", "Kullu Valley visit", "Beas River views"]
+            },
+            {
+                "day": 4,
+                "title": "Manali Local Sightseeing",
+                "description": "Visit Hadimba Temple, Vashisht Hot Springs, Van Vihar, and Tibetan Monastery.",
+                "activities": ["Hadimba Devi Temple", "Vashisht hot water springs", "Van Vihar", "Tibetan Monastery", "Mall Road shopping"]
+            },
+            {
+                "day": 5,
+                "title": "Solang Valley & Rohtang Pass",
+                "description": "Full day excursion to Solang Valley and Rohtang Pass. Enjoy adventure activities.",
+                "activities": ["Rohtang Pass visit (subject to availability)", "Solang Valley", "Paragliding", "Skiing", "Snow activities"]
+            },
+            {
+                "day": 6,
+                "title": "Departure",
+                "description": "Check-out from hotel. Drop at Manali bus stand / airport. Trip ends with beautiful memories.",
+                "activities": ["Shopping for souvenirs", "Departure"]
+            }
+        ],
+        "inclusions": common_inclusions + ["Welcome drink on arrival", "Bonfire at hotel (if weather permits)"],
+        "exclusions": common_exclusions + ["Rohtang Pass permit (₹500 per person)", "Adventure activities at Solang"],
+        "things_to_carry": common_things_to_carry + ["Warm clothes", "Jacket and gloves"],
+        "active": True
+    },
+    {
+        "destination": "himachal",
+        "name": "Kasol Tosh Trip",
+        "duration": "5 Days / 4 Nights",
+        "price": "₹12,999",
+        "description": "Explore the hipster paradise of Kasol and trek to the beautiful village of Tosh. Perfect for nature lovers and backpackers.",
+        "highlights": ["Kasol Village", "Tosh Trek", "Parvati Valley", "Camping"],
+        "itinerary": [
+            {
+                "day": 1,
+                "title": "Arrival in Kasol",
+                "description": "Arrive in Kasol, check-in to hotel/camp. Evening walk along Parvati River. Overnight in Kasol.",
+                "activities": ["Parvati River walk", "Kasol market", "Cafe hopping", "Israeli food tasting"]
+            },
+            {
+                "day": 2,
+                "title": "Kasol to Tosh Trek",
+                "description": "Trek to Tosh village (4 km, 2-3 hours). Explore the scenic village. Overnight in Tosh.",
+                "activities": ["Tosh trek", "Village exploration", "Waterfall visit", "Mountain views"]
+            },
+            {
+                "day": 3,
+                "title": "Tosh to Kasol - Chalal Visit",
+                "description": "Trek back to Kasol. Visit Chalal village. Evening bonfire and music.",
+                "activities": ["Chalal village trek", "Music cafes", "Bonfire", "Local interaction"]
+            },
+            {
+                "day": 4,
+                "title": "Manikaran Excursion",
+                "description": "Day trip to Manikaran Sahib hot springs and gurudwara. Return to Kasol.",
+                "activities": ["Manikaran hot springs", "Gurudwara visit", "Langar (community lunch)", "Shopping"]
+            },
+            {
+                "day": 5,
+                "title": "Departure",
+                "description": "Check-out and departure. Trip concludes with wonderful memories.",
+                "activities": ["Last minute shopping", "Departure"]
+            }
+        ],
+        "inclusions": common_inclusions + ["Camping equipment", "Bonfire arrangements"],
+        "exclusions": common_exclusions + ["Trekking gear rental"],
+        "things_to_carry": common_things_to_carry + ["Trekking shoes", "Backpack", "Water bottle", "Energy bars"],
+        "active": True
+    },
+    {
+        "destination": "leh",
+        "name": "Leh Ladakh Complete Tour",
+        "duration": "8 Days / 7 Nights",
+        "price": "₹45,999",
+        "description": "Complete Leh Ladakh experience covering Nubra Valley, Pangong Lake, Leh monasteries, and the world's highest motorable passes.",
+        "highlights": ["Manali to Leh", "Royal Enfield Ride", "Complete Circuit", "All Permits"],
+        "itinerary": [
+            {
+                "day": 1,
+                "title": "Arrival in Leh",
+                "description": "Arrive in Leh, transfer to hotel. Complete rest for acclimatization. Light walk in evening. Overnight in Leh.",
+                "activities": ["Rest and acclimatization", "Light evening walk", "Oxygen level check"]
+            },
+            {
+                "day": 2,
+                "title": "Leh Local Sightseeing",
+                "description": "Visit Leh Palace, Shanti Stupa, Hall of Fame, Magnetic Hill, and Sangam Point.",
+                "activities": ["Leh Palace", "Shanti Stupa sunset", "Hall of Fame museum", "Magnetic Hill", "Indus-Zanskar confluence"]
+            },
+            {
+                "day": 3,
+                "title": "Leh to Nubra Valley via Khardung La",
+                "description": "Cross Khardung La Pass (18,380 ft). Visit Diskit Monastery and Hunder Sand Dunes. Camel safari.",
+                "activities": ["Khardung La pass", "Diskit Monastery", "Maitreya Buddha", "Double-humped camel safari", "Sand dunes"]
+            },
+            {
+                "day": 4,
+                "title": "Nubra to Pangong via Shyok",
+                "description": "Drive to Pangong Lake via Shyok River route. Enjoy the changing colors of Pangong.",
+                "activities": ["Shyok River route", "Pangong Lake", "3 Idiots movie location", "Sunset at lake", "Camping"]
+            },
+            {
+                "day": 5,
+                "title": "Pangong to Leh via Chang La",
+                "description": "Early morning at Pangong. Drive back to Leh via Chang La Pass. Visit Hemis Monastery.",
+                "activities": ["Pangong sunrise", "Chang La Pass (17,590 ft)", "Hemis Monastery", "Thiksey Monastery"]
+            },
+            {
+                "day": 6,
+                "title": "Leh to Lamayuru & Alchi",
+                "description": "Day trip to Lamayuru Monastery (Moon Land) and Alchi. Return to Leh.",
+                "activities": ["Lamayuru Monastery", "Moon Land landscape", "Alchi Monastery", "Magnetic Hill again"]
+            },
+            {
+                "day": 7,
+                "title": "Leisure Day in Leh",
+                "description": "Free day for shopping and exploration. Visit local markets and cafes.",
+                "activities": ["Leh market shopping", "Cafe hopping", "Souvenir hunting", "Rest"]
+            },
+            {
+                "day": 8,
+                "title": "Departure",
+                "description": "Transfer to airport. Fly back with lifetime memories.",
+                "activities": ["Shopping", "Departure"]
+            }
+        ],
+        "inclusions": common_inclusions + [
+            "Inner line permits for restricted areas",
+            "Oxygen cylinder in vehicle",
+            "Camping at Pangong Lake"
+        ],
+        "exclusions": common_exclusions + ["Bike rental (₹1500-2000 per day if opting for bike)"],
+        "things_to_carry": common_things_to_carry + [
+            "Heavy woolens (even in summer)",
+            "Lip balm and moisturizer",
+            "Diamox tablets for AMS",
+            "Torch",
+            "Power bank"
+        ],
+        "active": True
+    },
+    {
+        "destination": "kashmir",
+        "name": "Kashmir Honeymoon Package",
+        "duration": "7 Days / 6 Nights",
+        "price": "₹35,999",
+        "description": "Romantic Kashmir honeymoon covering Srinagar, Gulmarg, Pahalgam, and Sonmarg. Stay in houseboat, enjoy shikara rides, and create beautiful memories.",
+        "highlights": ["All Destinations", "Houseboat", "Candlelight Dinner", "Private Shikara"],
+        "itinerary": [
+            {
+                "day": 1,
+                "title": "Arrival in Srinagar",
+                "description": "Arrive in Srinagar, transfer to houseboat. Enjoy welcome drink. Evening shikara ride on Dal Lake. Overnight in houseboat.",
+                "activities": ["Houseboat check-in", "Dal Lake shikara ride", "Floating market visit", "Sunset viewing"]
+            },
+            {
+                "day": 2,
+                "title": "Srinagar Local Sightseeing",
+                "description": "Visit Mughal Gardens - Nishat, Shalimar, Chashme Shahi. Evening at Boulevard Road. Candlelight dinner.",
+                "activities": ["Nishat Bagh", "Shalimar Bagh", "Chashme Shahi", "Pari Mahal", "Candlelight dinner on houseboat"]
+            },
+            {
+                "day": 3,
+                "title": "Srinagar to Gulmarg",
+                "description": "Drive to Gulmarg (52 km, 2 hours). Enjoy Gondola ride. Stay overnight in Gulmarg.",
+                "activities": ["Gondola cable car (Phase 1 & 2)", "Skiing/snow activities", "Apharwat Peak", "St. Mary's Church"]
+            },
+            {
+                "day": 4,
+                "title": "Gulmarg to Pahalgam",
+                "description": "Drive to Pahalgam (140 km, 4-5 hours). En-route visit Awantipora ruins and saffron fields.",
+                "activities": ["Saffron fields visit", "Awantipora temples", "Lidder River", "Pahalgam market"]
+            },
+            {
+                "day": 5,
+                "title": "Pahalgam Sightseeing",
+                "description": "Visit Betaab Valley, Aru Valley, and Chandanwari. Enjoy pony rides and nature walks.",
+                "activities": ["Betaab Valley", "Aru Valley", "Chandanwari", "Baisaran Valley", "Horse riding"]
+            },
+            {
+                "day": 6,
+                "title": "Pahalgam to Srinagar via Sonmarg",
+                "description": "Visit Sonmarg en-route. Explore Thajiwas Glacier. Return to Srinagar houseboat.",
+                "activities": ["Sonmarg meadows", "Thajiwas Glacier", "Horse ride to glacier", "Return to Srinagar"]
+            },
+            {
+                "day": 7,
+                "title": "Departure from Srinagar",
+                "description": "Transfer to airport. Depart with beautiful memories of Kashmir.",
+                "activities": ["Last minute shopping", "Airport drop"]
+            }
+        ],
+        "inclusions": common_inclusions + [
+            "2 nights houseboat stay in Srinagar",
+            "Private shikara rides",
+            "Candlelight dinner on houseboat",
+            "Honeymoon decoration",
+            "Cake and flowers on arrival"
+        ],
+        "exclusions": common_exclusions + ["Gondola cable car tickets (₹750-1800)", "Pony rides at valleys"],
+        "things_to_carry": common_things_to_carry + ["Warm clothes", "Comfortable shoes for walking"],
+        "active": True
+    },
+    {
+        "destination": "spiti",
+        "name": "Complete Spiti Circuit",
+        "duration": "7 Days / 6 Nights",
+        "price": "₹28,999",
+        "description": "Explore the cold desert of Spiti Valley with Key Monastery, Chandratal Lake, ancient villages, and breathtaking landscapes.",
+        "highlights": ["Kaza", "Key Monastery", "Chandratal", "Kunzum Pass"],
+        "itinerary": [
+            {
+                "day": 1,
+                "title": "Shimla to Narkanda to Sangla",
+                "description": "Start journey from Shimla. Drive through Narkanda, enter Kinnaur. Reach Sangla valley.",
+                "activities": ["Narkanda views", "Kinnaur entry", "Baspa River", "Sangla valley"]
+            },
+            {
+                "day": 2,
+                "title": "Sangla to Chitkul to Kalpa",
+                "description": "Visit Chitkul (last Indian village near Tibet border). Drive to Kalpa for overnight stay.",
+                "activities": ["Chitkul village", "Indo-Tibet border", "Kalpa monastery", "Kinnaur Kailash views"]
+            },
+            {
+                "day": 3,
+                "title": "Kalpa to Tabo to Kaza",
+                "description": "Cross into Spiti Valley. Visit Tabo Monastery (1000+ years old). Reach Kaza.",
+                "activities": ["Tabo Monastery", "Ancient murals", "Spiti River", "Kaza town"]
+            },
+            {
+                "day": 4,
+                "title": "Kaza Local Sightseeing",
+                "description": "Visit Key Monastery, Kibber village, Chicham bridge, and Hikkim post office.",
+                "activities": ["Key Monastery", "Kibber (one of highest villages)", "Chicham Asia's highest bridge", "Hikkim highest post office", "Komic village"]
+            },
+            {
+                "day": 5,
+                "title": "Kaza to Chandratal",
+                "description": "Drive to Chandratal Lake via Kunzum Pass. Camp near the Moon Lake.",
+                "activities": ["Kunzum Pass", "Chandratal Lake trek", "Camping under stars", "Photography"]
+            },
+            {
+                "day": 6,
+                "title": "Chandratal to Manali",
+                "description": "Trek back from Chandratal. Drive to Manali via Rohtang Pass.",
+                "activities": ["Morning at lake", "Rohtang Pass", "Manali arrival", "Mall Road"]
+            },
+            {
+                "day": 7,
+                "title": "Departure from Manali",
+                "description": "Departure from Manali. Trip ends.",
+                "activities": ["Shopping", "Departure"]
+            }
+        ],
+        "inclusions": common_inclusions + ["Camping at Chandratal with tents and sleeping bags", "All permits for Spiti"],
+        "exclusions": common_exclusions,
+        "things_to_carry": common_things_to_carry + [
+            "Heavy winter clothes",
+            "Trekking shoes",
+            "Torch",
+            "Personal medicines",
+            "Dry fruits and energy bars",
+            "Camera with extra batteries"
+        ],
+        "active": True
+    }
+]
+
+# Add remaining packages with basic itinerary (I'll add a few more key ones)
+additional_packages = [
+    {
+        "destination": "rajasthan",
+        "name": "Rajasthan Heritage Tour",
+        "duration": "10 Days / 9 Nights",
+        "price": "₹45,999",
+        "description": "Complete Rajasthan tour covering Jaipur, Jodhpur, Udaipur, Jaisalmer with heritage hotels and cultural experiences.",
+        "highlights": ["Complete Rajasthan", "All Major Cities", "Heritage Hotels", "Cultural Shows"],
+        "itinerary": [
+            {"day": 1, "title": "Arrival in Jaipur", "description": "Arrive and check-in. Visit Birla Temple evening.", "activities": ["City Palace", "Jantar Mantar", "Hawa Mahal"]},
+            {"day": 2, "title": "Jaipur Sightseeing", "description": "Full day Jaipur tour.", "activities": ["Amber Fort", "Jaigarh Fort", "Nahargarh Fort", "Albert Hall"]},
+            {"day": 3, "title": "Jaipur to Pushkar to Ajmer", "description": "Visit Pushkar Lake and Ajmer Sharif.", "activities": ["Pushkar Lake", "Brahma Temple", "Ajmer Dargah"]},
+            {"day": 4, "title": "Ajmer to Jodhpur", "description": "Drive to Jodhpur, Blue City tour.", "activities": ["Mehrangarh Fort", "Jaswant Thada", "Clock Tower", "Blue City walk"]},
+            {"day": 5, "title": "Jodhpur to Jaisalmer", "description": "Drive to Golden City.", "activities": ["Jaisalmer Fort", "Havelis", "Desert preparation"]},
+            {"day": 6, "title": "Jaisalmer Desert Safari", "description": "Full day desert experience.", "activities": ["Sam Sand Dunes", "Camel safari", "Desert camp", "Cultural evening"]},
+            {"day": 7, "title": "Jaisalmer to Jodhpur to Udaipur", "description": "Drive to City of Lakes.", "activities": ["Ranakpur Jain Temples en-route", "Lake Pichola"]},
+            {"day": 8, "title": "Udaipur Sightseeing", "description": "Explore the romantic city.", "activities": ["City Palace", "Lake Pichola boat ride", "Jag Mandir", "Sajjangarh Palace"]},
+            {"day": 9, "title": "Udaipur Local", "description": "Visit nearby attractions.", "activities": ["Eklingji Temple", "Nagda Temples", "Shopping"]},
+            {"day": 10, "title": "Departure", "description": "Check-out and departure.", "activities": ["Last minute shopping", "Airport drop"]}
+        ],
+        "inclusions": common_inclusions + ["Heritage hotel stays", "Desert camp stay", "Cultural show tickets", "Boat rides"],
+        "exclusions": common_exclusions + ["Sound and light show tickets"],
+        "things_to_carry": common_things_to_carry + ["Light cotton clothes", "Sunscreen"],
+        "active": True
+    },
+    {
+        "destination": "kerala",
+        "name": "Kerala Complete Tour",
+        "duration": "8 Days / 7 Nights",
+        "price": "₹38,999",
+        "description": "God's Own Country complete experience - Munnar tea gardens, Thekkady wildlife, Alleppey houseboats.",
+        "highlights": ["Munnar, Thekkady, Alleppey", "Houseboat", "All Sightseeing", "Complete Experience"],
+        "itinerary": [
+            {"day": 1, "title": "Arrival in Cochin", "description": "Arrive and transfer to Munnar.", "activities": ["Cheeyappara Waterfalls", "Valara Waterfalls", "Tea gardens"]},
+            {"day": 2, "title": "Munnar Sightseeing", "description": "Full day Munnar tour.", "activities": ["Tea Museum", "Mattupetty Dam", "Echo Point", "Kundala Lake", "Top Station"]},
+            {"day": 3, "title": "Munnar to Thekkady", "description": "Drive to Thekkady wildlife sanctuary.", "activities": ["Periyar Lake", "Spice plantations", "Elephant ride"]},
+            {"day": 4, "title": "Thekkady Activities", "description": "Wildlife and nature activities.", "activities": ["Boat safari", "Spice garden tour", "Bamboo rafting", "Nature walk"]},
+            {"day": 5, "title": "Thekkady to Alleppey", "description": "Drive to Alleppey, board houseboat.", "activities": ["Houseboat check-in", "Backwater cruise", "Village views", "Sunset"]},
+            {"day": 6, "title": "Houseboat to Cochin", "description": "Check-out from houseboat, drive to Cochin.", "activities": ["Cochin sightseeing", "Fort Kochi", "Chinese fishing nets", "Jew Town"]},
+            {"day": 7, "title": "Cochin Local Tour", "description": "Complete Cochin exploration.", "activities": ["Mattancherry Palace", "St. Francis Church", "Marine Drive", "Kathakali show"]},
+            {"day": 8, "title": "Departure", "description": "Airport transfer and departure.", "activities": ["Shopping", "Departure"]}
+        ],
+        "inclusions": common_inclusions + ["1 night houseboat stay with meals", "Kathakali show tickets", "Boat safari"],
+        "exclusions": common_exclusions + ["Elephant ride charges"],
+        "things_to_carry": common_things_to_carry + ["Light cotton clothes", "Mosquito repellent"],
+        "active": True
+    },
+    {
+        "destination": "goa",
+        "name": "Goa Complete Package",
+        "duration": "6 Days / 5 Nights",
+        "price": "₹24,999",
+        "description": "Complete Goa experience covering North and South Goa beaches, water sports, nightlife, and churches.",
+        "highlights": ["North & South Goa", "Beach Activities", "Water Sports", "Nightlife"],
+        "itinerary": [
+            {"day": 1, "title": "Arrival in Goa", "description": "Arrive and check-in to beach resort.", "activities": ["Beach walk", "Sunset", "Welcome drink"]},
+            {"day": 2, "title": "North Goa Tour", "description": "Full day North Goa sightseeing.", "activities": ["Fort Aguada", "Baga Beach", "Calangute Beach", "Anjuna Flea Market", "Chapora Fort"]},
+            {"day": 3, "title": "Water Sports Day", "description": "Adventure day at Calangute/Baga.", "activities": ["Parasailing", "Jet Ski", "Banana Boat", "Bumper Ride", "Beach shacks"]},
+            {"day": 4, "title": "South Goa Tour", "description": "Explore peaceful South Goa.", "activities": ["Basilica of Bom Jesus", "Se Cathedral", "Mangueshi Temple", "Colva Beach", "Palolem Beach"]},
+            {"day": 5, "title": "Leisure & Shopping", "description": "Free day for beach and shopping.", "activities": ["Beach relaxation", "Shopping", "Spa", "Cruise (optional)"]},
+            {"day": 6, "title": "Departure", "description": "Check-out and departure.", "activities": ["Last beach walk", "Airport transfer"]}
+        ],
+        "inclusions": common_inclusions + ["Beach resort stay", "Welcome drink", "Breakfast on beach"],
+        "exclusions": common_exclusions + ["Water sports charges", "Cruise charges", "Nightclub entry"],
+        "things_to_carry": common_things_to_carry + ["Beach wear", "Swimsuit", "Flip flops", "Sunglasses"],
+        "active": True
+    },
+    {
+        "destination": "uttrakhand",
+        "name": "Char Dham Yatra",
+        "duration": "10 Days / 9 Nights",
+        "price": "₹42,999",
+        "description": "Complete Char Dham pilgrimage covering Yamunotri, Gangotri, Kedarnath, and Badrinath with comfortable stays.",
+        "highlights": ["Yamunotri", "Gangotri", "Kedarnath", "Badrinath", "Complete Circuit"],
+        "itinerary": [
+            {"day": 1, "title": "Haridwar to Barkot", "description": "Arrive Haridwar, drive to Barkot.", "activities": ["Har Ki Pauri", "Ganga Aarti", "Drive to Barkot"]},
+            {"day": 2, "title": "Yamunotri Darshan", "description": "Trek/ride to Yamunotri temple.", "activities": ["6 km trek to temple", "Hot springs", "Darshan", "Return"]},
+            {"day": 3, "title": "Barkot to Uttarkashi", "description": "Drive to Uttarkashi.", "activities": ["Gangotri preparation", "Vishwanath Temple", "Ganga views"]},
+            {"day": 4, "title": "Gangotri Darshan", "description": "Visit Gangotri temple and origin of Ganga.", "activities": ["Gangotri Temple", "Ganga origin", "Return to Uttarkashi"]},
+            {"day": 5, "title": "Uttarkashi to Guptkashi", "description": "Drive towards Kedarnath base.", "activities": ["Mountain drive", "Rudraprayag", "Guptkashi"]},
+            {"day": 6, "title": "Kedarnath Darshan", "description": "Trek/helicopter to Kedarnath.", "activities": ["Gaurikund to Kedarnath (18 km)", "Temple darshan", "Overnight near temple"]},
+            {"day": 7, "title": "Kedarnath to Guptkashi", "description": "Return trek and drive to Guptkashi.", "activities": ["Morning darshan", "Trek back", "Rest"]},
+            {"day": 8, "title": "Guptkashi to Badrinath", "description": "Drive to Badrinath.", "activities": ["Joshimath", "Valley of Flowers views", "Badrinath arrival"]},
+            {"day": 9, "title": "Badrinath to Rudraprayag", "description": "Badrinath darshan and drive back.", "activities": ["Badrinath Temple", "Mana Village", "Vyas Gufa", "Bhim Pul"]},
+            {"day": 10, "title": "Rudraprayag to Haridwar", "description": "Drive to Haridwar, departure.", "activities": ["Devprayag sangam", "Rishikesh (optional)", "Departure"]}
+        ],
+        "inclusions": common_inclusions + ["All temple darshans", "Helicopter tickets (if opted)", "Pony/doli charges (basic)"],
+        "exclusions": common_exclusions + ["Helicopter charges", "Porter charges"],
+        "things_to_carry": common_things_to_carry + ["Warm clothes", "Trekking shoes", "Walking stick", "Raincoat", "Torch"],
+        "active": True
+    }
+]
+
+packages_data.extend(additional_packages)
+
+# Testimonials remain the same
+testimonials_data = [
+    {
+        "name": "Rahul & Priya Sharma",
+        "location": "Mumbai",
+        "image": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwyfHx0cmF2ZWwlMjB0ZWFtfGVufDB8fHx8MTc4MDIyOTI0NHww&ixlib=rb-4.1.0&q=85",
+        "rating": 5,
+        "review": "Our Kashmir honeymoon package was absolutely perfect! Pick My Trips took care of everything. Highly recommend!",
+        "approved": True
+    },
+    {
+        "name": "Anjali Verma",
+        "location": "Delhi",
+        "image": "https://images.unsplash.com/photo-1508904635850-d986b19765d0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHw0fHx0cmF2ZWwlMjB0ZWFtfGVufDB8fHx8MTc4MDIyOTI0NHww&ixlib=rb-4.1.0&q=85",
+        "rating": 5,
+        "review": "The Leh Ladakh bike trip was a dream come true. Professional service and amazing support throughout!",
+        "approved": True
+    },
+    {
+        "name": "Vikram Singh",
+        "location": "Bangalore",
+        "image": "https://images.unsplash.com/photo-1539635278303-d4002c07eae3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwxfHx0cmF2ZWwlMjB0ZWFtfGVufDB8fHx8MTc4MDIyOTI0NHww&ixlib=rb-4.1.0&q=85",
+        "rating": 5,
+        "review": "Best travel agency in India! Their Spiti Valley tour was well-organized and the team was very helpful.",
+        "approved": True
+    },
+    {
+        "name": "Neha & Amit Patel",
+        "location": "Ahmedabad",
+        "image": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwyfHx0cmF2ZWwlMjB0ZWFtfGVufDB8fHx8MTc4MDIyOTI0NHww&ixlib=rb-4.1.0&q=85",
+        "rating": 5,
+        "review": "Kerala backwaters experience was magical! The houseboat stay was comfortable and food was delicious.",
+        "approved": True
+    }
+]
+
+async def seed_database():
+    print("🌱 Starting database seeding with detailed itineraries...")
+    
+    # Clear existing data
+    await db.packages.delete_many({})
+    await db.testimonials.delete_many({})
+    print("✓ Cleared existing data")
+    
+    # Insert packages
+    result = await db.packages.insert_many(packages_data)
+    print(f"✓ Inserted {len(result.inserted_ids)} packages with detailed itineraries")
+    
+    # Insert testimonials
+    result = await db.testimonials.insert_many(testimonials_data)
+    print(f"✓ Inserted {len(result.inserted_ids)} testimonials")
+    
+    print("🎉 Database seeding completed successfully with comprehensive itineraries!")
+
+if __name__ == "__main__":
+    asyncio.run(seed_database())
