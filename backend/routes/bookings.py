@@ -1,20 +1,14 @@
 from fastapi import APIRouter, HTTPException
 from typing import List
 from models.booking import Booking, BookingCreate
-from motor.motor_asyncio import AsyncIOMotorClient
-import os
 from datetime import datetime
 
 router = APIRouter()
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
-
 @router.post("/booking", response_model=dict)
 async def create_booking(booking: BookingCreate):
     """Create new booking"""
+    from server import db
     booking_dict = booking.dict()
     booking_dict["status"] = "pending"
     booking_dict["created_at"] = datetime.utcnow()
@@ -32,6 +26,7 @@ async def create_booking(booking: BookingCreate):
 @router.get("/bookings", response_model=List[dict])
 async def get_all_bookings():
     """Get all bookings (Admin)"""
+    from server import db
     bookings = await db.bookings.find().sort("created_at", -1).to_list(1000)
     for booking in bookings:
         booking["id"] = str(booking["_id"])
@@ -40,6 +35,7 @@ async def get_all_bookings():
 @router.get("/booking/{booking_id}", response_model=dict)
 async def get_booking(booking_id: str):
     """Get single booking"""
+    from server import db
     from bson import ObjectId
     try:
         booking = await db.bookings.find_one({"_id": ObjectId(booking_id)})

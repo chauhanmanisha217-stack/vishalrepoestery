@@ -1,20 +1,14 @@
 from fastapi import APIRouter, HTTPException
 from typing import List
 from models.inquiry import Inquiry, InquiryCreate
-from motor.motor_asyncio import AsyncIOMotorClient
-import os
 from datetime import datetime
 
 router = APIRouter()
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
-
 @router.post("/inquiry", response_model=dict)
 async def create_inquiry(inquiry: InquiryCreate):
     """Submit contact form inquiry"""
+    from server import db
     inquiry_dict = inquiry.dict()
     inquiry_dict["status"] = "new"
     inquiry_dict["created_at"] = datetime.utcnow()
@@ -31,6 +25,7 @@ async def create_inquiry(inquiry: InquiryCreate):
 @router.get("/inquiries", response_model=List[dict])
 async def get_all_inquiries():
     """Get all inquiries (Admin)"""
+    from server import db
     inquiries = await db.inquiries.find().sort("created_at", -1).to_list(1000)
     for inquiry in inquiries:
         inquiry["id"] = str(inquiry["_id"])
@@ -39,6 +34,7 @@ async def get_all_inquiries():
 @router.get("/inquiry/{inquiry_id}", response_model=dict)
 async def get_inquiry(inquiry_id: str):
     """Get single inquiry"""
+    from server import db
     from bson import ObjectId
     try:
         inquiry = await db.inquiries.find_one({"_id": ObjectId(inquiry_id)})
@@ -52,6 +48,7 @@ async def get_inquiry(inquiry_id: str):
 @router.put("/inquiry/{inquiry_id}/status", response_model=dict)
 async def update_inquiry_status(inquiry_id: str, status: str):
     """Update inquiry status (Admin)"""
+    from server import db
     from bson import ObjectId
     try:
         result = await db.inquiries.update_one(
