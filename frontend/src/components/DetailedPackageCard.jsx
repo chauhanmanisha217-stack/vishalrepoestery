@@ -23,26 +23,60 @@ const DetailedPackageCard = ({ packageData, onBook }) => {
       </CardHeader>
       
       <CardContent className="p-6">
-        {/* Package Title and Duration */}
-        <h3 className="text-2xl font-bold text-slate-900 mb-3 group-hover:text-[#0F4C81] transition-colors">
+        {/* Package Title */}
+        <h3 className="text-2xl font-bold text-slate-900 mb-4 group-hover:text-[#0F4C81] transition-colors">
           {packageData.name}
         </h3>
         
-        <div className="flex items-center space-x-2 text-slate-600 mb-4">
-          <Clock className="w-4 h-4" />
-          <span className="text-sm font-medium">{packageData.duration}</span>
+        {/* Places Covered and Duration in Grid */}
+        <div className="grid grid-cols-2 gap-6 mb-6 pb-6 border-b">
+          <div>
+            <div className="flex items-center space-x-2 text-[#F4B400] font-semibold mb-2">
+              <MapPin className="w-5 h-5" />
+              <span>Places Covered:</span>
+            </div>
+            <p className="text-slate-700 font-medium">{packageData.places_covered || packageData.destination}</p>
+          </div>
+          <div>
+            <div className="flex items-center space-x-2 text-[#F4B400] font-semibold mb-2">
+              <Clock className="w-5 h-5" />
+              <span>Duration:</span>
+            </div>
+            <p className="text-slate-700 font-medium">{packageData.duration}</p>
+          </div>
         </div>
 
-        {/* Description */}
-        {packageData.description && (
-          <p className="text-slate-600 mb-4 line-clamp-2">{packageData.description}</p>
+        {/* Special Attentions */}
+        {packageData.special_attentions && (
+          <div className="mb-6 pb-6 border-b">
+            <div className="flex items-center space-x-2 text-[#F4B400] font-semibold mb-3">
+              <Star className="w-5 h-5" />
+              <span>Special Attentions</span>
+            </div>
+            <p className="text-slate-600 leading-relaxed">{packageData.special_attentions}</p>
+          </div>
         )}
 
-        {/* Price */}
-        <div className="flex items-baseline space-x-2 mb-4 pb-4 border-b">
-          <span className="text-3xl font-bold text-[#0F4C81]">{packageData.price}</span>
-          <span className="text-sm text-slate-500">per person</span>
+        {/* Package Cost */}
+        <div className="mb-6 pb-6 border-b">
+          <div className="flex items-center space-x-2 text-[#F4B400] font-semibold mb-3">
+            <span>Package Cost:</span>
+          </div>
+          <div className="flex items-baseline space-x-2">
+            <span className="text-sm text-slate-600">Starting From:</span>
+            <span className="text-3xl font-bold text-[#0F4C81]">{packageData.price}</span>
+            <span className="text-sm text-slate-500">per person</span>
+          </div>
+          <p className="text-sm text-slate-500 mt-2">(Customize this tour as per your requirements)</p>
         </div>
+
+        {/* Tour Description */}
+        {packageData.tour_description && (
+          <div className="mb-6">
+            <h4 className="text-xl font-bold text-[#F4B400] mb-3">Tour Description</h4>
+            <p className="text-slate-600 leading-relaxed">{packageData.tour_description}</p>
+          </div>
+        )}
 
         {/* Highlights */}
         {packageData.highlights && packageData.highlights.length > 0 && (

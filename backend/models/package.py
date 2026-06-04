@@ -10,6 +10,9 @@ class Package(BaseModel):
     price: str
     highlights: List[str]
     description: Optional[str] = ""
+    places_covered: Optional[str] = ""  # New: e.g. "Delhi » Manali"
+    special_attentions: Optional[str] = ""  # New: Promotional description
+    tour_description: Optional[str] = ""  # New: Detailed tour narrative
     images: List[str] = []
     itinerary: Optional[List[Dict]] = []
     inclusions: Optional[List[str]] = []
@@ -30,6 +33,9 @@ class PackageCreate(BaseModel):
     price: str
     highlights: List[str]
     description: Optional[str] = ""
+    places_covered: Optional[str] = ""
+    special_attentions: Optional[str] = ""
+    tour_description: Optional[str] = ""
     images: List[str] = []
     itinerary: Optional[List[Dict]] = []
     inclusions: Optional[List[str]] = []

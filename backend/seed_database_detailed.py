@@ -48,6 +48,9 @@ packages_data = [
         "name": "Shimla Manali Tour",
         "duration": "6 Days / 5 Nights",
         "price": "₹15,999",
+        "places_covered": "Delhi » Shimla » Manali",
+        "special_attentions": "Himachal is dotted with many beautiful cities, Shimla and Manali are among them. These are the perfect destinations for family, friends, honeymoon couples and adventure enthusiasts. Explore the natural beauty, meadows, snowcapped mountains with your partner and cherish the memories for a lifetime.",
+        "tour_description": "On arrival at Delhi airport or railway station, meet with our representative who will introduce you with your pilot driver and brief you about your tour. Now proceed to Shimla by drive (8-9 hrs approx), the Queen of Hills. On arrival check-in at hotel. Evening free for leisure. Overnight at hotel in Shimla. Next day post breakfast proceed to Manali via Kullu valley. Kullu is located on the banks of the Beas River. On arrival check in at hotel in Manali. Overnight at hotel.",
         "description": "Experience the best of Himachal with visits to Shimla - the Queen of Hills and Manali - the Valley of Gods. Perfect blend of sightseeing, adventure, and relaxation.",
         "highlights": ["Shimla Local Sightseeing", "Manali Adventure", "Rohtang Pass", "Solang Valley"],
         "itinerary": [
@@ -98,6 +101,9 @@ packages_data = [
         "name": "Kasol Tosh Trip",
         "duration": "5 Days / 4 Nights",
         "price": "₹12,999",
+        "places_covered": "Delhi » Kasol » Tosh » Manikaran",
+        "special_attentions": "Kasol is the hipster paradise of Himachal, nestled in the beautiful Parvati Valley. Perfect destination for backpackers, nature lovers, and those seeking peace in the mountains. Experience the Israeli culture, trek to hidden villages, and enjoy the serene riverside cafes.",
+        "tour_description": "Arrive at Delhi and meet our representative. Proceed to Kasol by overnight Volvo bus or by private vehicle. On arrival in Kasol, check-in to your guesthouse. Day free for leisure - explore the cafes and riverside. Next day trek to Tosh village, a beautiful hamlet at 8000 ft altitude. Explore the village, meet locals, and enjoy mountain views. Return to Kasol for overnight stay.",
         "description": "Explore the hipster paradise of Kasol and trek to the beautiful village of Tosh. Perfect for nature lovers and backpackers.",
         "highlights": ["Kasol Village", "Tosh Trek", "Parvati Valley", "Camping"],
         "itinerary": [
