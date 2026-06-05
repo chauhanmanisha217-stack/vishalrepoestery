@@ -164,45 +164,45 @@ packages_data = [
             },
             {
                 "day": 2,
-                "title": "Leh Local Sightseeing",
-                "description": "Visit Leh Palace, Shanti Stupa, Hall of Fame, Magnetic Hill, and Sangam Point.",
-                "activities": ["Leh Palace", "Shanti Stupa sunset", "Hall of Fame museum", "Magnetic Hill", "Indus-Zanskar confluence"]
+                "title": "Leh - Local Sightseeing (Monasteries)",
+                "description": "After breakfast, proceed for sightseeing on the Leh – Manali Highway. Visit the Hemis Monastery, Thikshey Monastery, Rancho School (Druk Padma School) and Shey Palace. Return back to Leh for an overnight stay.",
+                "activities": ["Hemis Monastery", "Thikshey Monastery", "Rancho School (Druk Padma School)", "Shey Palace", "Return to Leh"]
             },
             {
                 "day": 3,
-                "title": "Leh to Nubra Valley via Khardung La",
-                "description": "Cross Khardung La Pass (18,380 ft). Visit Diskit Monastery and Hunder Sand Dunes. Camel safari.",
-                "activities": ["Khardung La pass", "Diskit Monastery", "Maitreya Buddha", "Double-humped camel safari", "Sand dunes"]
+                "title": "Leh - Local Sightseeing",
+                "description": "After breakfast, proceed for sightseeing on the Leh - Srinagar Highway. Visit the Hall of Fame - a museum maintained by the Indian Army, Kali Mata Temple (Spituk Monastery) & Gurudwara Patthar Sahib. Experience the Magnetic Hill which defies gravity and admire the confluence of Indus & Zanskar rivers (Sangam). Return back to Leh.",
+                "activities": ["Hall of Fame Museum", "Spituk Monastery (Kali Mata Temple)", "Gurudwara Patthar Sahib", "Magnetic Hill", "Indus-Zanskar Sangam", "Optional: Light & Sound show at Hall of Fame"]
             },
             {
                 "day": 4,
-                "title": "Nubra to Pangong via Shyok",
-                "description": "Drive to Pangong Lake via Shyok River route. Enjoy the changing colors of Pangong.",
-                "activities": ["Shyok River route", "Pangong Lake", "3 Idiots movie location", "Sunset at lake", "Camping"]
+                "title": "Leh to Nubra Valley via Khardungla Pass",
+                "description": "After breakfast, drive to Nubra Valley (the warmest region in Ladakh) via Khardungla Pass. En route, admire the spectacular views of the never ending snow-capped mountain ranges around Khardungla Pass (17,582 Ft / 5,359 Mts). Continue down to Nubra - known for its picturesque valley featuring sand dunes, bactarian camels, the swift Shyok River, and the Diskit Monastery. Upon reaching Nubra, check-in & relax. Late afternoon head out for camel rides, ATV ride options and walk around the quiet neighborhood.",
+                "activities": ["Khardungla Pass (World's Highest Motorable Road)", "Spectacular mountain views", "Diskit Monastery", "Double-humped camel safari", "ATV ride options", "Sand dunes exploration"]
             },
             {
                 "day": 5,
-                "title": "Pangong to Leh via Chang La",
-                "description": "Early morning at Pangong. Drive back to Leh via Chang La Pass. Visit Hemis Monastery.",
-                "activities": ["Pangong sunrise", "Chang La Pass (17,590 ft)", "Hemis Monastery", "Thiksey Monastery"]
+                "title": "Nubra - Excursion to Turtuk + Thang View Point",
+                "description": "After breakfast drive to Turtuk (first time opened for tourists in 2010) which is a place annexed by India only after the 1971 war. The village of Turtuk is one of the only Balti villages in India and lies right next to the LOC. The village with the whole population of Muslims still resembles mini Pakistan. Explore the village offering views of beautiful Shyok Valley. Visit old Royal House, Gompas on plateau above Shyok River. Also visit Thang View Point (Last village of India, beyond which one can see the Indo-Pak border). Return to Nubra by evening.",
+                "activities": ["Turtuk Village (Last village near LOC)", "Balti culture experience", "Traditional stone utensils", "Old Royal House", "Gompas above Shyok River", "Thang View Point (Indo-Pak border view)", "Shyok Valley views"]
             },
             {
                 "day": 6,
-                "title": "Leh to Lamayuru & Alchi",
-                "description": "Day trip to Lamayuru Monastery (Moon Land) and Alchi. Return to Leh.",
-                "activities": ["Lamayuru Monastery", "Moon Land landscape", "Alchi Monastery", "Magnetic Hill again"]
+                "title": "Nubra to Pangong Lake via Agyam-Shyok Route",
+                "description": "After breakfast, start the day following the same route towards Leh until Khalsar. From Agyam bridge, take left route which leads to villages of Shyok and Durbuk. The road after Shyok is good but very steep. After Durbuk, take left towards Tangtse. Drive further to Pangong Lake - one of the largest and most beautiful natural brackish lakes in the Himalayas. Situated at 14000 ft, more than half of the lake is within Chinese Territory. Explore the lake area and walk along its banks, do bird watching. Spend evening walking along the shores.",
+                "activities": ["Drive via Agyam-Shyok route", "Khalsar, Shyok, Durbuk villages", "Tangtse village", "Pangong Lake (14,270 ft)", "3 Idiots movie location", "Bird watching", "Lake shore walks", "Sunset at Pangong"]
             },
             {
                 "day": 7,
-                "title": "Leisure Day in Leh",
-                "description": "Free day for shopping and exploration. Visit local markets and cafes.",
-                "activities": ["Leh market shopping", "Cafe hopping", "Souvenir hunting", "Rest"]
+                "title": "Pangong to Leh via Changla Pass",
+                "description": "After breakfast, travel back to Leh. En-route take a short halt at Changla Pass (17,590 ft - third highest motorable pass in the world) to enjoy a cup of hot steaming tea. Continue drive back to Leh. Overnight stay in Leh.",
+                "activities": ["Pangong sunrise photography", "Drive via Changla Pass (17,590 ft)", "Tea break at Changla", "Return to Leh", "Evening leisure"]
             },
             {
                 "day": 8,
-                "title": "Departure",
-                "description": "Transfer to airport. Fly back with lifetime memories.",
-                "activities": ["Shopping", "Departure"]
+                "title": "Leh Airport Departure",
+                "description": "After breakfast, get transferred to Leh Airport for boarding the flight to your destination. The drive from Leh to Kushok Bakula Airport takes about 20-30 minutes. Trip ends with lifetime memories.",
+                "activities": ["Breakfast", "Airport transfer", "Departure"]
             }
         ],
         "inclusions": common_inclusions + [
