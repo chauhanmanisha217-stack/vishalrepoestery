@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import HeroSection from '../components/HeroSection';
-import DetailedPackageCard from '../components/DetailedPackageCard';
+import PackageCard from '../components/PackageCard';
 import { Button } from '../components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { useToast } from '../hooks/use-toast';
@@ -72,16 +72,16 @@ const DestinationTemplate = ({
               Tour <span className="text-[#0F4C81]">Packages</span>
             </h2>
             <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-              Comprehensive packages with detailed day-wise itinerary, inclusions, and everything you need to know
+              Choose from our carefully curated packages - click "View Details" to see complete itinerary
             </p>
           </div>
 
           {loading ? (
             <div className="text-center text-slate-600">Loading packages...</div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {displayPackages.map((pkg) => (
-                <DetailedPackageCard 
+                <PackageCard 
                   key={pkg.id} 
                   packageData={pkg} 
                   onBook={handleBookPackage}

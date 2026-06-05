@@ -53,6 +53,7 @@ packages_data = [
         "tour_description": "On arrival at Delhi airport or railway station, meet with our representative who will introduce you with your pilot driver and brief you about your tour. Now proceed to Shimla by drive (8-9 hrs approx), the Queen of Hills. On arrival check-in at hotel. Evening free for leisure. Overnight at hotel in Shimla. Next day post breakfast proceed to Manali via Kullu valley. Kullu is located on the banks of the Beas River. On arrival check in at hotel in Manali. Overnight at hotel.",
         "description": "Experience the best of Himachal with visits to Shimla - the Queen of Hills and Manali - the Valley of Gods. Perfect blend of sightseeing, adventure, and relaxation.",
         "highlights": ["Shimla Local Sightseeing", "Manali Adventure", "Rohtang Pass", "Solang Valley"],
+        "images": ["https://images.unsplash.com/photo-1605649487212-326d83f16eab?w=800"],
         "itinerary": [
             {
                 "day": 1,
@@ -106,6 +107,7 @@ packages_data = [
         "tour_description": "Arrive at Delhi and meet our representative. Proceed to Kasol by overnight Volvo bus or by private vehicle. On arrival in Kasol, check-in to your guesthouse. Day free for leisure - explore the cafes and riverside. Next day trek to Tosh village, a beautiful hamlet at 8000 ft altitude. Explore the village, meet locals, and enjoy mountain views. Return to Kasol for overnight stay.",
         "description": "Explore the hipster paradise of Kasol and trek to the beautiful village of Tosh. Perfect for nature lovers and backpackers.",
         "highlights": ["Kasol Village", "Tosh Trek", "Parvati Valley", "Camping"],
+        "images": ["https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800"],
         "itinerary": [
             {
                 "day": 1,
