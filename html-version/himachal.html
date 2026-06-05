@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himachal Packages - Pick My Trips</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/packages.css">
+</head>
+<body>
+    <header id="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo"><a href="index.html">Pick My <span class="text-gold">Trips</span></a></div>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="himachal.html" class="active">Himachal</a></li>
+                        <li><a href="leh.html">Leh</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary">Book Now</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" style="background-image: url('https://images.unsplash.com/photo-1605649487212-326d83f16eab?w=1600')">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="container">
+                <h1 class="hero-title">Explore The Beauty Of Himachal Pradesh</h1>
+                <p class="hero-subtitle">Experience the majestic mountains, serene valleys, and adventurous trails</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="packages-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Tour <span class="text-blue">Packages</span></h2>
+                <p class="section-subtitle">Choose from our carefully curated packages</p>
+            </div>
+            <div class="packages-grid" id="packagesGrid">
+                <div class="loading">Loading packages...</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Pick My Trips. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/packages.js"></script>
+    <script>
+        loadDestinationPackages('himachal');
+    </script>
+</body>
+</html>
