@@ -148,6 +148,9 @@ packages_data = [
         "name": "Leh Ladakh Complete Tour",
         "duration": "8 Days / 7 Nights",
         "price": "₹45,999",
+        "places_covered": "Leh » Nubra Valley » Pangong Lake » Khardung La » Monasteries",
+        "special_attentions": "Leh Ladakh is the land of high passes and adventure. Perfect destination for bike enthusiasts, adventure seekers, and nature photographers. Experience the world's highest motorable roads, stunning lakes, ancient monasteries, and the unique culture of Ladakh. Explore the breathtaking landscapes of Nubra Valley, the crystal blue waters of Pangong Lake, and the spiritual tranquility of Buddhist monasteries.",
+        "tour_description": "On arrival at Leh airport, meet our representative and transfer to hotel. Complete day for rest and acclimatization (very important at high altitude). Light walk in the evening around Leh market. Next day visit Leh Palace, Shanti Stupa, Hall of Fame museum, Magnetic Hill and Sangam point where Indus and Zanskar rivers meet. Day 3 proceed to Nubra Valley via Khardung La Pass - the world's highest motorable road at 18,380 feet. Visit Diskit Monastery and enjoy double-humped camel safari at Hunder sand dunes. Overnight in Nubra Valley camps.",
         "description": "Complete Leh Ladakh experience covering Nubra Valley, Pangong Lake, Leh monasteries, and the world's highest motorable passes.",
         "highlights": ["Manali to Leh", "Royal Enfield Ride", "Complete Circuit", "All Permits"],
         "itinerary": [
@@ -220,6 +223,9 @@ packages_data = [
         "name": "Kashmir Honeymoon Package",
         "duration": "7 Days / 6 Nights",
         "price": "₹35,999",
+        "places_covered": "Srinagar » Gulmarg » Pahalgam » Sonmarg » Dal Lake",
+        "special_attentions": "Kashmir is truly Paradise on Earth, perfect for honeymooners and romantic couples. Experience the serenity of Dal Lake on a Shikara ride, walk through the beautiful Mughal Gardens, enjoy the snow-capped mountains of Gulmarg, and create lifetime memories in the valleys of Pahalgam. The natural beauty, pleasant weather, and romantic ambiance make Kashmir the ideal honeymoon destination.",
+        "tour_description": "Arrive at Srinagar airport and transfer to your luxury houseboat on Dal Lake. Enjoy welcome drinks and evening Shikara ride on the serene lake, watching the floating gardens and sunset over the mountains. Next day visit the famous Mughal Gardens - Nishat Bagh (Garden of Pleasure), Shalimar Bagh (Abode of Love), and Chashme Shahi. Enjoy candlelight dinner on the houseboat. Day 3 drive to Gulmarg (52 km). Enjoy Gondola cable car ride to Apharwat Peak. Experience snow activities and photography. Overnight in Gulmarg.",
         "description": "Romantic Kashmir honeymoon covering Srinagar, Gulmarg, Pahalgam, and Sonmarg. Stay in houseboat, enjoy shikara rides, and create beautiful memories.",
         "highlights": ["All Destinations", "Houseboat", "Candlelight Dinner", "Private Shikara"],
         "itinerary": [
@@ -282,6 +288,9 @@ packages_data = [
         "name": "Complete Spiti Circuit",
         "duration": "7 Days / 6 Nights",
         "price": "₹28,999",
+        "places_covered": "Shimla » Kinnaur » Kalpa » Tabo » Kaza » Key Monastery » Chandratal",
+        "special_attentions": "Spiti Valley is a cold desert mountain valley in the Himalayas, offering surreal landscapes and ancient Buddhist culture. Perfect for adventure seekers, photographers, and those seeking offbeat destinations. Experience the barren mountains, pristine lakes, ancient monasteries over 1000 years old, and the warm hospitality of locals. The journey through treacherous roads and high altitude passes makes it an unforgettable adventure.",
+        "tour_description": "Start journey from Shimla/Manali. Drive through Narkanda and enter Kinnaur valley. Visit Sangla valley with its apple orchards and the beautiful Baspa River. Next day visit Chitkul, the last Indian village near Tibet border. Drive to Kalpa with stunning views of Kinnaur Kailash. Continue journey crossing into Spiti Valley. Visit Tabo Monastery, one of the oldest functioning Buddhist monasteries. Reach Kaza, the headquarters of Spiti Valley. Explore Key Monastery, Kibber village, Chicham bridge, and Hikkim post office.",
         "description": "Explore the cold desert of Spiti Valley with Key Monastery, Chandratal Lake, ancient villages, and breathtaking landscapes.",
         "highlights": ["Kaza", "Key Monastery", "Chandratal", "Kunzum Pass"],
         "itinerary": [
@@ -349,6 +358,9 @@ additional_packages = [
         "name": "Rajasthan Heritage Tour",
         "duration": "10 Days / 9 Nights",
         "price": "₹45,999",
+        "places_covered": "Jaipur » Pushkar » Jodhpur » Jaisalmer » Udaipur",
+        "special_attentions": "Rajasthan is the land of kings, majestic forts, golden deserts, and royal heritage. Perfect destination for history enthusiasts, culture lovers, and those seeking the grandeur of India's royal past. Experience the vibrant colors of Rajasthan, stay in heritage hotels, witness folk dances, enjoy camel safaris in the Thar Desert, and explore magnificent palaces and forts that tell stories of valor and romance.",
+        "tour_description": "Arrive in Jaipur, the Pink City. Visit the magnificent Amber Fort, climb up on elephant back, explore City Palace, admire Hawa Mahal (Palace of Winds), and visit Jantar Mantar astronomical observatory. Next day drive to Pushkar, the sacred town famous for Brahma Temple and holy lake. Visit Ajmer Sharif Dargah. Continue to Jodhpur, the Blue City. Explore Mehrangarh Fort - one of India's largest forts with stunning views, visit Jaswant Thada marble memorial, and walk through the blue painted old city.",
         "description": "Complete Rajasthan tour covering Jaipur, Jodhpur, Udaipur, Jaisalmer with heritage hotels and cultural experiences.",
         "highlights": ["Complete Rajasthan", "All Major Cities", "Heritage Hotels", "Cultural Shows"],
         "itinerary": [
@@ -373,6 +385,9 @@ additional_packages = [
         "name": "Kerala Complete Tour",
         "duration": "8 Days / 7 Nights",
         "price": "₹38,999",
+        "places_covered": "Cochin » Munnar » Thekkady » Alleppey » Kumarakom",
+        "special_attentions": "Kerala - God's Own Country, is blessed with serene backwaters, lush tea gardens, exotic wildlife, and beautiful beaches. Perfect destination for families, honeymooners, and nature enthusiasts. Experience the unique charm of houseboat cruises through backwaters, watch Kathakali performances, enjoy Ayurvedic spa treatments, spot wildlife in Periyar sanctuary, and explore the verdant hill stations covered with tea and spice plantations.",
+        "tour_description": "Arrive at Cochin airport and drive to Munnar (130 km, 4 hours), the picturesque hill station. En-route visit Cheeyappara and Valara waterfalls. Check-in to hotel nestled among tea gardens. Next day visit Tea Museum to learn about tea processing, Mattupetty Dam with its beautiful lake, Echo Point where your voice echoes back, Kundala Lake for boating, and Top Station for panoramic views. Day 3 drive to Thekkady (110 km), home to Periyar Wildlife Sanctuary. Enjoy boat safari on Periyar Lake spotting elephants, bison, and various birds.",
         "description": "God's Own Country complete experience - Munnar tea gardens, Thekkady wildlife, Alleppey houseboats.",
         "highlights": ["Munnar, Thekkady, Alleppey", "Houseboat", "All Sightseeing", "Complete Experience"],
         "itinerary": [
@@ -395,6 +410,9 @@ additional_packages = [
         "name": "Goa Complete Package",
         "duration": "6 Days / 5 Nights",
         "price": "₹24,999",
+        "places_covered": "North Goa » South Goa » Beaches » Churches » Forts",
+        "special_attentions": "Goa is India's beach paradise, famous for its golden sand beaches, vibrant nightlife, Portuguese heritage, and water sports. Perfect destination for party lovers, beach enthusiasts, water sports adventurers, and those seeking a relaxed vacation. Experience the contrast between bustling North Goa beaches and serene South Goa coastline, explore historic churches and forts, enjoy fresh seafood at beach shacks, and party at famous clubs.",
+        "tour_description": "Arrive at Goa airport and transfer to your beach resort. Day at leisure to relax on the beach and enjoy the sunset. Next day full day North Goa tour - visit Fort Aguada with stunning views, Baga Beach famous for water sports and nightlife, Calangute Beach known as the Queen of Beaches, Anjuna Flea Market for shopping, and Chapora Fort (Dil Chahta Hai fort). Day 3 enjoy water sports - parasailing, jet skiing, banana boat rides, bumper rides at Calangute/Baga beach. Evening visit beach shacks for seafood.",
         "description": "Complete Goa experience covering North and South Goa beaches, water sports, nightlife, and churches.",
         "highlights": ["North & South Goa", "Beach Activities", "Water Sports", "Nightlife"],
         "itinerary": [
@@ -415,6 +433,9 @@ additional_packages = [
         "name": "Char Dham Yatra",
         "duration": "10 Days / 9 Nights",
         "price": "₹42,999",
+        "places_covered": "Haridwar » Barkot » Yamunotri » Uttarkashi » Gangotri » Guptkashi » Kedarnath » Badrinath",
+        "special_attentions": "The Char Dham Yatra is one of the most sacred pilgrimages in Hinduism, covering the four holy abodes of Yamunotri, Gangotri, Kedarnath, and Badrinath nestled in the Himalayas. Perfect for spiritual seekers, devotees, and those seeking blessings of the divine. Experience the spiritual energy of these ancient temples, witness the source of holy rivers Yamuna and Ganga, trek through beautiful mountain paths, and seek blessings at the sacred shrines amidst breathtaking Himalayan scenery.",
+        "tour_description": "Arrive at Haridwar, attend Ganga Aarti at Har Ki Pauri. Next day drive to Barkot, base for Yamunotri. Day 3 start early for Yamunotri temple (6 km trek from Jankichatti or hire pony/doli). Take holy dip in hot springs, visit Yamunotri temple dedicated to Goddess Yamuna. Return to Barkot. Drive to Uttarkashi next day via Gangnani hot springs. Day 5 excursion to Gangotri temple, origin of River Ganga. Visit Gangotri temple, Bhagirathi Shila, and witness the holy river emerging from Gaumukh glacier.",
         "description": "Complete Char Dham pilgrimage covering Yamunotri, Gangotri, Kedarnath, and Badrinath with comfortable stays.",
         "highlights": ["Yamunotri", "Gangotri", "Kedarnath", "Badrinath", "Complete Circuit"],
         "itinerary": [
